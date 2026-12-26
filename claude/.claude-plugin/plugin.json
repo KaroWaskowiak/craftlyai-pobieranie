@@ -1,0 +1,8 @@
+{
+  "name": "craftly",
+  "version": "0.3.0",
+  "description": "Skille CraftlyAI dla Claude: stałe style i sposoby pracy.",
+  "author": {
+    "name": "CraftlyAI"
+  }
+}

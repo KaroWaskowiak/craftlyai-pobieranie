@@ -1,0 +1,14 @@
+{
+  "name": "craftlyai",
+  "owner": {
+    "name": "CraftlyAI"
+  },
+  "description": "Skille CraftlyAI dla Claude.",
+  "plugins": [
+    {
+      "name": "craftly",
+      "source": "./claude",
+      "description": "Stałe style i sposoby pracy CraftlyAI."
+    }
+  ]
+}
