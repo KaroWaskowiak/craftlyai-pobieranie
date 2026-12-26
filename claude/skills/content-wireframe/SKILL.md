@@ -7,7 +7,7 @@ description: Tworzy content wireframe (CW) zawsze w tym samym stylu, w Figmie lu
 
 CW pokazuje, jakie sekcje ma strona i co jest w każdej z nich. To nie jest projekt ekranu. Wygląd jest zawsze ten sam. Nie zmieniaj kolorów, fontu, wymiarów ani układu, chyba że użytkownik wprost o to poprosi.
 
-Wzorem są wymiary, kolory i miniatury opisane niżej. Gdy użytkownik wskaże plik z gotowymi CW, porównaj z nim wynik.
+Ten opis wystarcza do zbudowania CW od zera. Nie szukaj pliku z wzorem i nie proś o niego użytkownika.
 
 ## Treść
 
@@ -72,14 +72,102 @@ Gdy żadna nie pasuje, narysuj nową z tych samych elementów: margines 8, linie
 
 ## Praca w Figmie
 
-1. Ustal plik docelowy. Jeśli użytkownik go nie podał, zapytaj.
-2. Sprawdź, czy w pliku są komponenty „WF / Section”, „WF / Shared Block” i „WF / Sketch Mobile” (zestaw z właściwością Type). W pliku wzoru są na stronie „Content wireframes” i nie są opublikowane jako biblioteka, więc nie da się ich zaimportować do innego pliku.
-3. Gdy są, wstawiaj instancje. „WF / Section” ma właściwości Name, Heading, Content, Note, Sketch (podmiana instancji), Show heading i Show note. „WF / Shared Block” ma Text. Nazwy właściwości mają dopisek z numerem, więc odczytaj je z komponentu.
-4. Gdy ich nie ma, najpierw utwórz te trzy komponenty według wymiarów powyżej, a potem buduj z instancji. Nową miniaturę dodaj jako kolejny wariant Type.
-5. Wszystko na auto layout. Nazwy ramek: `NazwaStrony/ContentWireframe` i `NazwaStrony/Brief`. Warstwy w środku nazywaj według skilla `nazewnictwo-warstw`, np. `sectionHero`. Nazw komponentów „WF / …” nie zmieniaj. Nowe ramki stawiaj w wolnym miejscu, nie zmieniaj istniejących.
-6. Punkty ustaw jako prawdziwą listę w Figmie, bez wpisywania znaku „•”.
-7. Na końcu zrób zrzut i porównaj z ramką wzoru: szerokości, kolory, odstępy i ucięte teksty.
+1. Ustal plik docelowy, czyli miejsce, w którym ma powstać CW. Jeśli użytkownik go nie podał, zapytaj.
+2. Sprawdź, czy są w nim komponenty „WF / Section”, „WF / Shared Block” i „WF / Sketch Mobile”. Gdy ich nie ma, zbuduj je na osobnej stronie „Content wireframes” według opisu niżej.
+3. Buduj z instancji. Nazwy właściwości mają w Figmie dopisek z numerem (`Name#12:3`), więc odczytaj je z `componentPropertyDefinitions`.
+4. Nazwy ramek: `NazwaStrony/ContentWireframe` i `NazwaStrony/Brief`. Warstwy nazywaj według skilla `nazewnictwo-warstw`. Nazw komponentów „WF / …” nie zmieniaj. Nowe ramki stawiaj w wolnym miejscu, nie zmieniaj istniejących.
+5. Zrób zrzut i sprawdź listę „Kontrola” na końcu.
+
+### Komponenty
+
+Wszystko na auto layout. „Wypełnia” to FILL, „dopasowuje” to HUG. Ramki 1 px są wewnątrz (INSIDE).
+
+**WF / Sketch Mobile**: zestaw wariantów z właściwością `Type`, po jednym na miniaturę, np. `Type=Hero`. Wariant ma stałe 72 na 96, zaokrąglenie 10, tło #f7f7f7, ramkę #e4e4e4 i przycina zawartość. Bez auto layoutu, kształty stoją w podanych punktach. Nową miniaturę dodaj jako kolejny wariant.
+
+**WF / Shared Block**: poziomo, do środka w pionie, 440 stałe, wysokość dopasowuje, margines 16 na 24, zaokrąglenie 8, tło #f7f7f7, ramka #e4e4e4. W środku `txtContent` 14/150% #1a1a1a, wypełnia. Właściwość tekstowa `Text`.
+
+**WF / Section**: poziomo, do góry, 440 stałe, wysokość dopasowuje, margines 16 na 20, odstęp 16, zaokrąglenie 8, tło #ffffff, ramka #e4e4e4.
+
+- `frameCopy`: pionowo, odstęp 6, wypełnia szerokość, bez tła. Każdy tekst w środku wypełnia szerokość i dopasowuje wysokość:
+  - `txtName` SemiBold 18/130% #1d4e9e, właściwość `Name`
+  - `txtHeading` 14/150% #1a1a1a, właściwość `Heading`, widoczność `Show heading`
+  - `txtContent` 13/145% #555555, odstęp akapitów 4, właściwość `Content`
+  - `frameNote`: pionowo, margines 8 na 12, zaokrąglenie 8, tło #e8eef8, widoczność `Show note`; w środku `txtNote` 12/140% #0f2f66, właściwość `Note`
+- `imgSketch`: instancja „WF / Sketch Mobile”, stałe 72 na 96, właściwość `Sketch` (podmiana instancji)
+
+### Ramka strony i brief
+
+- `NazwaStrony/ContentWireframe`: pionowo, 488 stałe, wysokość dopasowuje, bez odstępu i marginesu, zaokrąglenie 16, tło #f7f7f7, przycina zawartość.
+  - `barTitle`: poziomo, do środka w pionie, wypełnia szerokość, wysokość 44, margines boczny 24, odstęp 12, tło #1d4e9e. W środku `groupDots` (trzy koła 8, odstęp 6, #ffffff) i `txtPageName` SemiBold 14/140% #ffffff.
+  - `listSections`: pionowo, wypełnia szerokość, margines 24, odstęp 12. W środku `sectionTopBar` („WF / Shared Block”), sekcje („WF / Section”, np. `sectionHero`) i `sectionFooter` („WF / Shared Block”). Instancje wypełniają szerokość.
+- `NazwaStrony/Brief`: pionowo, 360 stałe, margines 24, odstęp 16, zaokrąglenie 16, tło #ffffff, ramka #c5d3ec. W środku `txtBriefHeading` SemiBold 22/130% #1d4e9e i cztery ramki (pionowo, odstęp 2, wypełniają szerokość) z `txtLabel` 12/140% #555555 i `txtValue` 14/150% #1a1a1a. Brief stoi po lewej stronie ramki strony, 32 od niej, górne krawędzie równo.
+
+### Pułapki
+
+- Załaduj Noto Sans Regular i SemiBold przed wpisaniem tekstu. Gdy fontu nie ma, powiedz o tym, nie podmieniaj go po cichu.
+- Ustaw FILL dopiero po dodaniu warstwy do rodzica z auto layoutem.
+- `resize()` ustawia stały wymiar, więc HUG na wysokości ustaw po nim.
+- Punkty to prawdziwa lista (`setRangeListOptions`, typ UNORDERED), bez wpisywania znaku „•”. Ustaw ją w instancji po wpisaniu tekstu. Gdy zamiast punktów jest zdanie, wyłącz listę.
 
 ## HTML
 
-Te same wymiary, jeden samodzielny plik bez skryptów, tło strony #242424, miniatury jako SVG. Klasy i identyfikatory według skilla `nazewnictwo-warstw`. Brief obok ramki, a na wąskim ekranie nad nią.
+Jeden samodzielny plik bez skryptów, z tym szkieletem. Powtarzaj `sectionPage` dla sekcji i `framePage` dla stron. Miniatury rysuj jako SVG z kształtów wyżej: r to `rect` (x, y, width, height, rx), o to `ellipse` z tym samym polem (cx = x + szerokość / 2, cy = y + wysokość / 2).
+
+```html
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Content wireframe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 14px/1.5 "Noto Sans",system-ui,sans-serif;color:#1a1a1a;background:#242424;padding:32px;display:grid;gap:64px;justify-content:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.framePage{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;justify-content:center;min-width:0}
+.cardBrief{width:360px;max-width:100%;padding:24px;display:grid;gap:16px;background:#fff;border:1px solid #c5d3ec;border-radius:16px}
+.txtBriefHeading{font-size:22px;line-height:1.3;font-weight:600;color:#1d4e9e}.listBrief{display:grid;gap:16px}.txtLabel{font-size:12px;line-height:1.4;color:#555;margin-bottom:2px}
+.frameMain{width:488px;max-width:100%;background:#f7f7f7;border-radius:16px;overflow:hidden}
+.barTitle{min-height:44px;padding:12px 24px;display:flex;align-items:center;gap:12px;background:#1d4e9e;color:#fff}.txtPageName{font-size:14px;line-height:1.4;font-weight:600}
+.groupDots{display:flex;gap:6px}.iconDot{width:8px;height:8px;border-radius:50%;background:#fff}
+.listSections{padding:24px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.sectionShared{padding:16px 24px;background:#f7f7f7;border:1px solid #e4e4e4;border-radius:8px}
+.sectionPage{display:flex;gap:16px;align-items:flex-start;padding:16px 20px;background:#fff;border:1px solid #e4e4e4;border-radius:8px}
+.frameCopy{flex:1;min-width:0;display:grid;gap:6px;overflow-wrap:anywhere}.imgSketch{flex:none;width:72px;height:96px}
+.txtName{font-size:18px;line-height:1.3;font-weight:600;color:#1d4e9e}
+.listPoints,.txtBody{font-size:13px;line-height:1.45;color:#555}.listPoints{list-style:none}li{position:relative;padding-left:19.5px}li::before{content:"•";position:absolute;left:7px}
+.txtNote{font-size:12px;line-height:1.4;padding:8px 12px;border-radius:8px;background:#e8eef8;color:#0f2f66}
+@media(max-width:560px){body{padding:12px}.listSections{padding:12px}.sectionPage{padding:16px 14px;gap:12px}}
+@media print{body{background:#fff}.framePage{break-after:page}}
+</style></head><body>
+<article class="framePage">
+  <aside class="cardBrief"><h2 class="txtBriefHeading">Brief strony</h2><dl class="listBrief">
+    <div><dt class="txtLabel">Cel strony</dt><dd class="txtValue">…</dd></div>
+    <!-- tak samo: Odbiorca, Główne CTA, Charakter strony -->
+  </dl></aside>
+  <div class="frameMain">
+    <header class="barTitle"><span class="groupDots"><i class="iconDot"></i><i class="iconDot"></i><i class="iconDot"></i></span><h1 class="txtPageName">Nazwa strony</h1></header>
+    <div class="listSections">
+      <p class="sectionShared">Top bar</p>
+      <section class="sectionPage" id="sectionHero">
+        <div class="frameCopy">
+          <h2 class="txtName">Hero</h2>
+          <p class="txtHeading">„Nagłówek”</p>
+          <ul class="listPoints"><li>Punkt</li></ul><!-- albo <p class="txtBody">Jedno zdanie</p> -->
+          <p class="txtNote">Do ustalenia: …</p><!-- tylko przy otwartym pytaniu -->
+        </div>
+        <svg class="imgSketch" viewBox="0 0 72 96" aria-hidden="true"><rect x=".5" y=".5" width="71" height="95" rx="9.5" fill="#f7f7f7" stroke="#e4e4e4"/><rect x="8" y="8" width="56" height="40" rx="6" fill="#ededed"/><rect x="8" y="56" width="44" height="4" rx="3" fill="#e4e4e4"/><rect x="8" y="64" width="32" height="4" rx="3" fill="#e4e4e4"/><rect x="8" y="76" width="56" height="12" rx="6" fill="#1d4e9e"/></svg>
+      </section>
+      <p class="sectionShared">Footer</p>
+    </div>
+  </div>
+</article>
+</body></html>
+```
+
+## Kontrola
+
+- Ramka 488, sekcje i bloki 440, brief 360, miniatury 72 na 96.
+- Tylko kolory z tabeli, tylko Noto Sans, bez cieni.
+- Odstęp 12 między sekcjami, margines 24 dookoła.
+- Żaden tekst nie jest ucięty ani nie wychodzi poza ramkę.
+- Sekcje bez nagłówka lub pytania nie mają pustego miejsca po ukrytych warstwach.
+- Każda sekcja ma miniaturę, która pasuje do jej układu.
+- Nie została treść przykładowa z komponentów („Nazwa sekcji”, „Do ustalenia: …”).
+- Nazwy warstw i klas według skilla `nazewnictwo-warstw`.
